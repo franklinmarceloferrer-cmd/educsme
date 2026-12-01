@@ -20,7 +20,7 @@ interface ImportedMaterial {
 export function StudyMaterialImport({ hasContent, disabled, onApply }: {
   hasContent: boolean;
   disabled: boolean;
-  onApply: (title: string, html: string) => void;
+  onApply: (title: string, html: string, source: { sourceUrl: string; fetchedAt: string }) => void;
 }) {
   const { t, language } = useLanguage();
   const [url, setUrl] = useState("");
@@ -56,7 +56,7 @@ export function StudyMaterialImport({ hasContent, disabled, onApply }: {
     if (!result) return;
     const citation = document.createElement("p");
     citation.textContent = `${t("gcse.import.source")}: ${result.sourceUrl} — ${t("gcse.import.date")}: ${new Date(result.fetchedAt).toLocaleDateString(language === "pt" ? "pt-PT" : "en-GB")}`;
-    onApply(result.title, `${result.html}${citation.outerHTML}`);
+    onApply(result.title, `${result.html}${citation.outerHTML}`, { sourceUrl: result.sourceUrl, fetchedAt: result.fetchedAt });
     setResult(null);
     setConfirm(false);
   };

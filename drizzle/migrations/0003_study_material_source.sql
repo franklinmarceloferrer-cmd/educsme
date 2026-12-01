@@ -1,0 +1,2 @@
+ALTER TABLE public.study_materials ADD COLUMN source_url text, ADD COLUMN imported_at timestamptz;
+ALTER TABLE public.study_materials ADD CONSTRAINT study_materials_source_url_https CHECK (source_url IS NULL OR source_url ~* '^https?://');

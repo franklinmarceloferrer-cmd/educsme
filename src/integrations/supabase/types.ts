@@ -257,7 +257,9 @@ export type Database = {
           created_at: string
           created_by: string | null
           id: string
+          imported_at: string | null
           order_index: number
+          source_url: string | null
           subject: string
           title: string
           topic: string
@@ -268,7 +270,9 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          imported_at?: string | null
           order_index?: number
+          source_url?: string | null
           subject: string
           title: string
           topic: string
@@ -279,7 +283,9 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          imported_at?: string | null
           order_index?: number
+          source_url?: string | null
           subject?: string
           title?: string
           topic?: string

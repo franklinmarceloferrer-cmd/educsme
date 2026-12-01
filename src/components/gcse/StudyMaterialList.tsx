@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -33,10 +34,13 @@ interface StudyMaterial {
   content: string;
   order_index: number;
   created_at: string;
+  source_url: string | null;
+  imported_at: string | null;
 }
 
 export function StudyMaterialList() {
   const { toast } = useToast();
+  const { t, language } = useLanguage();
   const queryClient = useQueryClient();
   const [formOpen, setFormOpen] = useState(false);
   const [editingMaterial, setEditingMaterial] = useState<StudyMaterial | null>(null);
@@ -136,9 +140,18 @@ export function StudyMaterialList() {
                   <div className="space-y-1">
                     {items.map((item) => (
                       <div key={item.id} className="flex items-center justify-between p-2 rounded-md border bg-muted/20 hover:bg-muted/40 transition-colors">
-                        <div className="flex items-center gap-2">
+                        <div className="flex min-w-0 items-center gap-2">
                           <Badge variant="outline" className="text-xs">{item.order_index}</Badge>
-                          <span className="text-sm">{item.title}</span>
+                          <div className="min-w-0">
+                            <span className="text-sm">{item.title}</span>
+                            {item.source_url && (
+                              <p className="break-all text-xs text-muted-foreground">
+                                {t("gcse.import.source")}:{" "}
+                                <a href={item.source_url} target="_blank" rel="noopener noreferrer" className="underline">{item.source_url}</a>
+                                {item.imported_at && ` · ${t("gcse.import.date")}: ${new Date(item.imported_at).toLocaleDateString(language === "pt" ? "pt-PT" : "en-GB")}`}
+                              </p>
+                            )}
+                          </div>
                         </div>
                         <div className="flex items-center gap-1">
                           <Button variant="ghost" size="sm" onClick={() => handleEdit(item)}>

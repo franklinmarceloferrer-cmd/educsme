@@ -28,6 +28,8 @@ interface StudyMaterial {
   title: string;
   content: string;
   order_index: number;
+  source_url?: string | null;
+  imported_at?: string | null;
 }
 
 interface StudyMaterialFormProps {
@@ -47,6 +49,7 @@ export function StudyMaterialForm({ open, onOpenChange, material, onSuccess }: S
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [orderIndex, setOrderIndex] = useState(0);
+  const [source, setSource] = useState<{ source_url: string | null; imported_at: string | null }>({ source_url: null, imported_at: null });
 
   useEffect(() => {
     if (material) {
@@ -55,12 +58,14 @@ export function StudyMaterialForm({ open, onOpenChange, material, onSuccess }: S
       setTitle(material.title);
       setContent(material.content);
       setOrderIndex(material.order_index);
+      setSource({ source_url: material.source_url ?? null, imported_at: material.imported_at ?? null });
     } else {
       setSubject("");
       setTopic("");
       setTitle("");
       setContent("");
       setOrderIndex(0);
+      setSource({ source_url: null, imported_at: null });
     }
   }, [material, open]);
 
@@ -82,7 +87,7 @@ export function StudyMaterialForm({ open, onOpenChange, material, onSuccess }: S
       if (material) {
         const { error } = await supabase
           .from("study_materials")
-          .update({ subject, topic, title: title.trim(), content: safeContent, order_index: orderIndex })
+          .update({ subject, topic, title: title.trim(), content: safeContent, order_index: orderIndex, ...source })
           .eq("id", material.id);
         if (error) throw error;
         toast({ title: t("gcse.form.updated") });
@@ -95,6 +100,7 @@ export function StudyMaterialForm({ open, onOpenChange, material, onSuccess }: S
             title: title.trim(),
             content: safeContent,
             order_index: orderIndex,
+            ...source,
             created_by: auth.user.id,
           });
         if (error) throw error;
@@ -116,7 +122,8 @@ export function StudyMaterialForm({ open, onOpenChange, material, onSuccess }: S
           <DialogTitle>{t(material ? "gcse.form.edit" : "gcse.form.new")}</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
-          {open && <StudyMaterialImport key={material?.id || "new"} disabled={loading} hasContent={Boolean(content.trim())} onApply={(importTitle, html) => {
+          {open && <StudyMaterialImport key={material?.id || "new"} disabled={loading} hasContent={Boolean(content.trim())} onApply={(importTitle, html, imported) => {
+            setSource({ source_url: imported.sourceUrl, imported_at: imported.fetchedAt });
             if (!title.trim()) setTitle(importTitle);
             setContent(html);
             setEditorRevision((revision) => revision + 1);
