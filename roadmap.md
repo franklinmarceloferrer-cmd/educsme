@@ -11,3 +11,7 @@
 - [x] Link saved lessons and missed-question review to the tutor.
 - [x] Test aggregation, paginated reads, and error handling.
 - [ ] Verify saving, dashboard totals, and missed review while signed in. Blocked: no account matches the requesting user; sign-in in the preview is required.
+## Imported material practice questions
+- [x] Extract only existing practice questions from saved imported materials with authenticated AI processing.
+- [x] Show each question's source URL, import date and supporting excerpt in English and Portuguese.
+- [ ] Verify extraction in a signed-in session against a real imported material.

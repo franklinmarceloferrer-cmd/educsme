@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { Pencil, Trash2, Plus, BookOpen, Loader2 } from "lucide-react";
 import { StudyMaterialForm, SUBJECTS_TOPICS } from "./StudyMaterialForm";
+import { MaterialPracticeQuestions } from "./MaterialPracticeQuestions";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -139,7 +140,7 @@ export function StudyMaterialList() {
                   <h4 className="text-sm font-medium text-muted-foreground">{topic}</h4>
                   <div className="space-y-1">
                     {items.map((item) => (
-                      <div key={item.id} className="flex items-center justify-between p-2 rounded-md border bg-muted/20 hover:bg-muted/40 transition-colors">
+                      <div key={item.id} className="flex flex-col gap-2 rounded-md border bg-muted/20 p-2 transition-colors hover:bg-muted/40 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex min-w-0 items-center gap-2">
                           <Badge variant="outline" className="text-xs">{item.order_index}</Badge>
                           <div className="min-w-0">
@@ -153,11 +154,12 @@ export function StudyMaterialList() {
                             )}
                           </div>
                         </div>
-                        <div className="flex items-center gap-1">
-                          <Button variant="ghost" size="sm" onClick={() => handleEdit(item)}>
+                        <div className="flex flex-wrap items-center gap-1 sm:justify-end">
+                          {item.source_url && <MaterialPracticeQuestions materialId={item.id} materialTitle={item.title} />}
+                          <Button variant="ghost" size="sm" onClick={() => handleEdit(item)} aria-label={`${t("gcse.form.edit")}: ${item.title}`}>
                             <Pencil className="h-3.5 w-3.5" />
                           </Button>
-                          <Button variant="ghost" size="sm" onClick={() => setDeleteId(item.id)} className="text-destructive hover:text-destructive">
+                          <Button variant="ghost" size="sm" onClick={() => setDeleteId(item.id)} className="text-destructive hover:text-destructive" aria-label={`${t("gcse.questions.deleteMaterial")}: ${item.title}`}>
                             <Trash2 className="h-3.5 w-3.5" />
                           </Button>
                         </div>

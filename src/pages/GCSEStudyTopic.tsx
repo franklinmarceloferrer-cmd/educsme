@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, BookOpen, Loader2 } from "lucide-react";
 import { SUBJECTS_TOPICS } from "@/components/gcse/StudyMaterialForm";
+import { MaterialPracticeQuestions } from "@/components/gcse/MaterialPracticeQuestions";
 
 export default function GCSEStudyTopic() {
   const { subject, topic } = useParams<{ subject: string; topic: string }>();
@@ -80,11 +81,12 @@ export default function GCSEStudyTopic() {
               <CardHeader className="pb-3">
                 <CardTitle className="text-lg">{m.title}</CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="space-y-4">
                 <div
                   className="prose prose-sm max-w-none dark:prose-invert"
                   dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(m.content) }}
                 />
+                {m.source_url && <MaterialPracticeQuestions materialId={m.id} materialTitle={m.title} />}
               </CardContent>
             </Card>
           ))}
